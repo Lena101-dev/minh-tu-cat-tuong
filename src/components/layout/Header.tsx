@@ -1,78 +1,96 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
-import { visibleNavigationItems } from "@/lib/navigation";
-import { NavLink } from "./NavLink";
-import { CategoryMegaMenu } from "./CategoryMegaMenu";
+import { CartButton } from "./CartButton";
 
-export function Header() {
-  const [megaMenuOpen, setMegaMenuOpen] = useState(false);
+interface HeaderProps {
+  logoSrc?: string;
+  logoWidth?: number;
+  logoHeight?: number;
+  logoAlt?: string;
+  searchPlaceholder?: string;
+}
 
+export function Header({
+  logoSrc = "/logo/logo-full.png",
+  logoWidth = 160,
+  logoHeight = 52,
+  logoAlt = "Minh Tú Cát Tường",
+  searchPlaceholder = "Tìm kiếm sản phẩm",
+}: HeaderProps) {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-surface/90 backdrop-blur">
-      <div className="container-site flex h-16 items-center justify-between gap-6">
-        <Link href="/" className="flex items-center gap-3">
+    <header className="bg-surface">
+      <div className="container-site flex h-20 items-center gap-6">
+        <Link href="/" className="flex shrink-0 items-center">
           <Image
-            src="/logo/logo-full.png"
-            alt="Minh Tú Cát Tường"
-            width={40}
-            height={40}
-            className="h-10 w-10 object-contain"
+            src={logoSrc}
+            alt={logoAlt}
+            width={logoWidth}
+            height={logoHeight}
+            className="object-contain"
+            style={{ width: logoWidth, height: logoHeight }}
             priority
           />
-          <div className="hidden sm:block">
-            <p className="text-sm font-bold leading-tight text-primary">
-              MINH TÚ CÁT TƯỜNG
-            </p>
-            <p className="text-[10px] uppercase tracking-widest text-muted">
-              Event Equipment
-            </p>
-          </div>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
-          {visibleNavigationItems.map((item) =>
-            item.hasMegaMenu ? (
-              <div
-                key={item.href}
-                className="relative"
-                onMouseEnter={() => setMegaMenuOpen(true)}
-                onMouseLeave={() => setMegaMenuOpen(false)}
-              >
-                <NavLink href={item.href}>{item.label}</NavLink>
-                <CategoryMegaMenu
-                  open={megaMenuOpen}
-                  onClose={() => setMegaMenuOpen(false)}
-                />
-              </div>
-            ) : (
-              <NavLink key={item.href} href={item.href}>
-                {item.label}
-              </NavLink>
-            ),
-          )}
-        </nav>
-
-        <Link
-          href="/lien-he"
-          className="hidden rounded-full bg-gradient-brand px-5 py-2 text-sm font-medium text-white shadow-sm transition-opacity hover:opacity-90 lg:inline-flex"
+        <form
+          role="search"
+          action="/san-pham"
+          method="get"
+          className="hidden w-64 md:block lg:w-80"
         >
-          Báo giá
-        </Link>
+          <label
+            htmlFor="site-search"
+            className="flex h-11 items-center gap-2 rounded-full border border-border bg-background px-4 transition-colors focus-within:border-primary"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="text-muted"
+              aria-hidden
+            >
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              id="site-search"
+              type="search"
+              name="q"
+              placeholder={searchPlaceholder}
+              className="w-full bg-transparent text-body2 text-title placeholder:text-muted focus:outline-none"
+            />
+            <span className="sr-only">Tìm kiếm</span>
+          </label>
+        </form>
 
-        <button
-          type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border lg:hidden"
-          aria-label="Mở menu"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="18" x2="21" y2="18" />
-          </svg>
-        </button>
+        <div className="flex items-center gap-2">
+          <CartButton />
+
+          <button
+            type="button"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-title lg:hidden"
+            aria-label="Mở menu"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden
+            >
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
   );

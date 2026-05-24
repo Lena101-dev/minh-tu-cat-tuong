@@ -8,16 +8,16 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-gradient-brand text-white shadow-sm hover:opacity-90 active:opacity-95",
+          "bg-gradient-brand text-on-inverse shadow-sm hover:opacity-90 active:opacity-95",
         secondary:
           "border border-primary bg-surface text-primary hover:bg-blue-50",
         tertiary: "bg-blue-50 text-primary hover:bg-blue-100",
         text: "text-primary hover:bg-blue-50",
       },
       size: {
-        sm: "h-9 px-4 text-sm",
-        md: "h-11 px-6 text-sm",
-        lg: "h-12 px-8 text-base",
+        sm: "h-9 px-4 text-body2",
+        md: "h-11 px-6 text-body2",
+        lg: "h-12 px-8 text-body2",
       },
     },
     defaultVariants: {

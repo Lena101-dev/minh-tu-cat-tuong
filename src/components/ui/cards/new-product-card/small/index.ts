@@ -1,0 +1,1 @@
+export { NewProductCardSmall } from "./NewProductCardSmall";

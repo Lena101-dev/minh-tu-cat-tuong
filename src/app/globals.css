@@ -1,12 +1,46 @@
 @import "tailwindcss";
 
+/* =============================================================
+ * Design System — single source of truth
+ *
+ * Layer order:
+ *   1. Primitives    (--{palette}-{step}) — hex appears ONCE here
+ *   2. Semantic      (--{role})           — components reference these
+ *   3. @theme inline (color, text, …)    — exposes Tailwind v4 utilities
+ *   4. @utility      custom utilities
+ *
+ * Component code uses ONLY semantic classes (text-title, text-body,
+ * text-muted, bg-surface, text-h1, text-h2, text-h3, text-body1,
+ * text-body2, text-body3, text-meta). Never hex, never text-sm/text-2xl,
+ * never text-white.
+ * ============================================================= */
+
 :root {
-  --background: #fafafa;
-  --foreground: #1a1a2e;
-  --surface: #ffffff;
-  --primary: #005ace;
-  --primary-dark: #004494;
-  --primary-light: #3d7fd4;
+  /* ------------------------------------------------------------------ */
+  /* 1. Primitives                                                       */
+  /* ------------------------------------------------------------------ */
+
+  /* White scale — anchor 900 = pure white */
+  --white-50: #fafafa;
+  --white-100: #f5f5f5;
+  --white-200: #eeeeee;
+  --white-300: #e5e5e5;
+  --white-400: #d4d4d4;
+  --white-500: #a3a3a3;
+  --white-600: #737373;
+  --white-700: #525252;
+  --white-800: #404040;
+  --white-900: #ffffff;
+
+  /* Black scale = Figma "Grey" */
+  --black-50: #f5f5f5;   /* Grey 50  */
+  --black-100: #e9e9ea;  /* Grey 100 */
+  --black-400: #a9a9ac;  /* Grey 400 */
+  --black-600: #525259;  /* Grey 600 — body / subtext */
+  --black-800: #3a3a40;  /* Grey 800 */
+  --black-900: #27272f;  /* Grey 900 — heading / title */
+
+  /* Blue (brand) scale */
   --blue-50: #eef4fc;
   --blue-100: #d6e6f9;
   --blue-200: #adc8f2;
@@ -17,19 +51,133 @@
   --blue-700: #003370;
   --blue-800: #00224a;
   --blue-900: #001429;
-  --muted: #6b7280;
-  --border: #e5e7eb;
-  --gradient-start: #005ace;
-  --gradient-end: #3d7fd4;
+
+  /* Chromatic single-step (Figma) */
+  --yellow-400: #f5c518;  /* Highlight — badge -%, sao, pill "Sale" */
+  --red-400: #db4444;     /* Sale price */
+
+  /* ------------------------------------------------------------------ */
+  /* 2. Semantic aliases                                                 */
+  /* ------------------------------------------------------------------ */
+
+  /* Surfaces / backgrounds */
+  --background: var(--white-50);          /* page background */
+  --surface: var(--white-900);            /* card / header trắng */
+  --inverse-surface: var(--black-800);    /* announcement bar */
+  --on-inverse: var(--white-900);         /* text on dark bar */
+
+  /* Text — role-based naming, không "foreground/subtext" mơ hồ */
+  --title: var(--black-900);              /* H1/H2/H3, tên SP, label đậm — Grey 900 */
+  --body: var(--black-600);               /* paragraph, mô tả, body text — Grey 600 */
+  --muted: var(--black-400);              /* caption, review count, strikethrough, input placeholder text */
+
+  /* Placeholder = NỀN cho vùng thiếu nội dung (image chưa load, skeleton…).
+   * Grey 100 nhạt để khi ảnh xuất hiện không bị tương phản gắt. */
+  --placeholder: var(--black-100);        /* image placeholder background — Grey 100 */
+
+  /* Borders */
+  --border: var(--black-100);
+
+  /* Brand */
+  --primary: var(--blue-500);
+  --primary-dark: var(--blue-600);
+  --primary-light: var(--blue-400);
+
+  /* Highlight — sale UI duy nhất (badge -%, sao, giá KM, pill "Sale") */
+  --highlight: var(--yellow-400);
+  --highlight-foreground: var(--black-900);  /* text trên nền vàng */
+  --highlight-dark: #d4a80f;                 /* hover state */
+
+  /* Category active tab */
+  --category-active: var(--primary);
+
+  /* Gradient brand */
+  --gradient-start: var(--blue-500);
+  --gradient-end: var(--blue-400);
+
+  /* ------------------------------------------------------------------ *
+   * Typography — Figma "Public Sans"                                    *
+   * Mỗi role 1 token (font-size). Line-height được nhét sẵn vào từng   *
+   * @utility text-{name} ở section 4 — không tách biến riêng.          *
+   * JSX dùng: text-h1, text-h2, text-h3,                                *
+   *           text-body1, text-body2, text-body3, text-meta.           *
+   * ------------------------------------------------------------------ */
+  --h1: 3rem;          /* 48 / 60 — Public Sans Bold */
+  --h2: 2.25rem;       /* 36 / 48 — Public Sans Bold */
+  --h3: 1.5rem;        /* 24 / 36 — Public Sans Bold */
+  --body1: 1.125rem;   /* 18 / 28 — paragraph chính, hero description */
+  --body2: 1rem;       /* 16 / 28 — body default, button, link */
+  --body3: 0.875rem;   /* 14 / 24 — product name, giá, helper text */
+  --meta: 0.75rem;     /* 12 / 22 — caption, badge, review count, ngày */
+
+  /* ------------------------------------------------------------------ */
+  /* Layout / spacing / sizing                                           */
+  /* ------------------------------------------------------------------ */
+  --container-site-max: 90rem;            /* 1440px — Figma frame width */
+  --spacing-eyebrow-gap: 0.5rem;          /* 8px between bar ↔ eyebrow */
+  --spacing-new-products-gap: 2rem;       /* 32px gap between NewProductCard* in §5 */
+  --section-eyebrow-bar-width: 0.25rem;   /* 4px  */
+  --section-eyebrow-bar-height: 0.875rem; /* 14px */
+  --section-eyebrow-bar-radius: 0.125rem; /* 2px  */
+  --size-category-icon: 3rem;             /* 48px — per Figma category card */
+
+  /* Aspect ratios */
+  --aspect-product-card: 5 / 4;
+  --aspect-main-product: 4 / 3;
+  --aspect-news: 4 / 3;
+  --aspect-new-product-wide: 3 / 4;
+  --aspect-promo-banner: 16 / 5;
+
+  /* Radii */
+  --radius-card: 0.75rem;       /* rounded-xl */
+  --radius-card-lg: 1rem;
+  --radius-pill: 9999px;
+
+  /* ProductCard tokens
+   * Card wrapper + image area mặc định không nền (image-frame có
+   * background = --placeholder để hiển thị khi ảnh chưa load).
+   * Hover shadow đặt trên image container — không clip bởi wrapper. */
+  --product-card-action-hover-bg: var(--black-50);
+  --shadow-product-card-hover: 0 4px 16px 0 rgb(39 39 42 / 0.12);
+  --duration-product-card: 200ms;
+
+  /* Elevation shadows */
+  --shadow-s: 0 1px 4px 0 rgb(39 39 42 / 0.08);
+  --shadow-m: 0 4px 16px 0 rgb(39 39 42 / 0.12);
 }
 
+/* ==================================================================
+ * 3. @theme inline — expose tokens as Tailwind v4 utilities
+ *    Namespaces (suffix becomes class name):
+ *      --color-{name}    → bg-{name}, text-{name}, border-{name}
+ *      --spacing-{name}  → gap-{name}, p-{name}, size-{name}, …
+ *      --radius-{name}   → rounded-{name}
+ *
+ *    Typography KHÔNG khai báo ở đây — gộp thẳng font-size + line-height
+ *    vào @utility text-{name} ở section 4.
+ * ================================================================== */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
-  --color-primary: var(--primary);
-  --color-primary-dark: var(--primary-dark);
-  --color-primary-light: var(--primary-light);
+  /* White scale */
+  --color-white-50: var(--white-50);
+  --color-white-100: var(--white-100);
+  --color-white-200: var(--white-200);
+  --color-white-300: var(--white-300);
+  --color-white-400: var(--white-400);
+  --color-white-500: var(--white-500);
+  --color-white-600: var(--white-600);
+  --color-white-700: var(--white-700);
+  --color-white-800: var(--white-800);
+  --color-white-900: var(--white-900);
+
+  /* Black scale (= Figma Grey) */
+  --color-black-50: var(--black-50);
+  --color-black-100: var(--black-100);
+  --color-black-400: var(--black-400);
+  --color-black-600: var(--black-600);
+  --color-black-800: var(--black-800);
+  --color-black-900: var(--black-900);
+
+  /* Blue scale (brand) */
   --color-blue-50: var(--blue-50);
   --color-blue-100: var(--blue-100);
   --color-blue-200: var(--blue-200);
@@ -40,26 +188,107 @@
   --color-blue-700: var(--blue-700);
   --color-blue-800: var(--blue-800);
   --color-blue-900: var(--blue-900);
+
+  /* Chromatic single-step (chỉ expose những primitive thực sự dùng tới) */
+  --color-yellow-400: var(--yellow-400);
+  --color-red: var(--red-400);   /* class text-red / bg-red — dùng cho giá KM */
+
+  /* Semantic */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-inverse-surface: var(--inverse-surface);
+  --color-on-inverse: var(--on-inverse);
+  --color-title: var(--title);
+  --color-body: var(--body);
   --color-muted: var(--muted);
+  --color-placeholder: var(--placeholder);
   --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-light: var(--primary-light);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-highlight-dark: var(--highlight-dark);
+  --color-category-active: var(--category-active);
+  --color-product-card-action-hover: var(--product-card-action-hover-bg);
+
+  /* Spacing → gap-{name}, p-{name}, size-{name}, etc. */
+  --spacing-eyebrow: var(--spacing-eyebrow-gap);
+  --spacing-new-products: var(--spacing-new-products-gap);
+  --spacing-category-icon: var(--size-category-icon);
+
+  /* Radii → rounded-{name} */
+  --radius-card: var(--radius-card);
+  --radius-card-lg: var(--radius-card-lg);
+
+  /* Shadows → shadow-{name} */
+  --shadow-s: var(--shadow-s);
+  --shadow-m: var(--shadow-m);
+
+  /* Font family */
   --font-sans: var(--font-public-sans);
 }
 
+/* ==================================================================
+ * 4. Utilities — custom @utility (Tailwind v4)
+ * ================================================================== */
+
+/* ------------------------------------------------------------------ *
+ * Typography utilities — font-size + line-height theo Figma.          *
+ * 1 class set CẢ size + leading, không cần ghép leading-* riêng.      *
+ * ------------------------------------------------------------------ */
+@utility text-h1 {
+  font-size: var(--h1);
+  line-height: 3.75rem; /* 60px */
+}
+@utility text-h2 {
+  font-size: var(--h2);
+  line-height: 3rem;    /* 48px */
+}
+@utility text-h3 {
+  font-size: var(--h3);
+  line-height: 2.25rem; /* 36px */
+}
+@utility text-body1 {
+  font-size: var(--body1);
+  line-height: 1.75rem; /* 28px */
+}
+@utility text-body2 {
+  font-size: var(--body2);
+  line-height: 1.75rem; /* 28px */
+}
+@utility text-body3 {
+  font-size: var(--body3);
+  line-height: 1.5rem;  /* 24px */
+}
+@utility text-meta {
+  font-size: var(--meta);
+  line-height: 1.375rem;/* 22px */
+}
+
+/* Layout: site container — max 1440px, căn giữa, padding 2 bên.
+ * - mobile  : padding 16px
+ * - tablet+ : padding 64px (theo Figma frame 1440)
+ * Hết max-width thì 2 bên padding cố định 64px, không tiếp tục giãn ra. */
 @utility container-site {
   width: 100%;
-  max-width: 72rem;
+  max-width: var(--container-site-max);
   margin-inline: auto;
   padding-inline: 1rem;
 
-  @media (width >= 640px) {
-    padding-inline: 1.5rem;
-  }
-
-  @media (width >= 1024px) {
-    padding-inline: 2rem;
+  @media (width >= 768px) {
+    padding-inline: 4rem;
   }
 }
 
+/* 12-col grid with 32px gutter */
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+/* Brand gradient — bg + text */
 @utility bg-gradient-brand {
   background-image: linear-gradient(
     135deg,
@@ -79,8 +308,102 @@
   color: transparent;
 }
 
+/* Aspect ratios */
+@utility aspect-product-card {
+  aspect-ratio: var(--aspect-product-card);
+}
+
+@utility aspect-main-product {
+  aspect-ratio: var(--aspect-main-product);
+}
+
+@utility aspect-news {
+  aspect-ratio: var(--aspect-news);
+}
+
+@utility aspect-new-product-wide {
+  aspect-ratio: var(--aspect-new-product-wide);
+}
+
+@utility aspect-promo-banner {
+  aspect-ratio: var(--aspect-promo-banner);
+}
+
+/* SectionTitle eyebrow bar (vertical) */
+@utility section-eyebrow-bar {
+  width: var(--section-eyebrow-bar-width);
+  height: var(--section-eyebrow-bar-height);
+  border-radius: var(--section-eyebrow-bar-radius);
+  background-color: var(--primary);
+  display: inline-block;
+}
+
+/* Carousel slide basis — 4.5 visible (flash sale) */
+@utility carousel-slide-4_5 {
+  flex: 0 0 calc((100% - 4 * 1rem) / 4.5);
+}
+
+/* Carousel slide basis — 6.5 visible (category) */
+@utility carousel-slide-6_5 {
+  flex: 0 0 calc((100% - 6 * 1rem) / 6.5);
+}
+
+/* ------------------------------------------------------------------ */
+/* ProductCard shell + actions                                         */
+/*                                                                     */
+/* Hover: toàn bộ card có shadow + border (--black-50) + bg trắng.    */
+/* Image frame chỉ clip ảnh — không có shadow riêng.                  */
+/* ------------------------------------------------------------------ */
+@utility product-card-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-radius: var(--radius-card);
+  border: 1px solid transparent;
+  background-color: transparent;
+  padding: 0.5rem;
+  transition:
+    box-shadow var(--duration-product-card) ease,
+    border-color var(--duration-product-card) ease,
+    background-color var(--duration-product-card) ease;
+}
+
+@utility product-card-shell-hover {
+  box-shadow: var(--shadow-product-card-hover);
+  border-color: var(--black-50);
+  background-color: var(--surface);
+}
+
+@utility product-card-image-frame {
+  position: relative;
+  border-radius: var(--radius-card);
+  background-color: var(--placeholder);
+  overflow: hidden;
+}
+
+@utility product-card-icon-btn {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--surface);
+  color: var(--title);
+  transition:
+    background-color var(--duration-product-card) ease,
+    color var(--duration-product-card) ease;
+}
+
+@utility product-card-icon-btn-hover {
+  background-color: var(--product-card-action-hover-bg);
+}
+
+/* ==================================================================
+ * Base
+ * ================================================================== */
 body {
   background: var(--background);
-  color: var(--foreground);
+  color: var(--body);
   font-family: var(--font-public-sans), system-ui, sans-serif;
 }

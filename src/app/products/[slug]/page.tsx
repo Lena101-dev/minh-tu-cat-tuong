@@ -33,7 +33,7 @@ export default async function CategoryDetailPage({
         <span className="mx-2">/</span>
         <Link href="/san-pham" className="hover:text-primary">Sản phẩm</Link>
         <span className="mx-2">/</span>
-        <span className="text-foreground">{category.label}</span>
+        <span className="text-title">{category.label}</span>
       </nav>
 
       <h1 className="text-3xl font-bold md:text-4xl">{category.label}</h1>

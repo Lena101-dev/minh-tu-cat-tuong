@@ -29,7 +29,7 @@ export function NavLink({ href, children, className }: NavLinkProps) {
         "inline-flex items-center rounded-full px-4 py-2 text-sm font-medium transition-colors",
         active
           ? "bg-gradient-brand text-white shadow-sm"
-          : "text-foreground hover:bg-blue-50 hover:text-primary",
+          : "text-title hover:bg-blue-50 hover:text-primary",
         className,
       )}
     >

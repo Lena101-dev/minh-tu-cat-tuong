@@ -47,7 +47,7 @@ export function CategoryMegaMenu({ open, onClose }: CategoryMegaMenuProps) {
                 <Link
                   href={`/san-pham/${category.slug}`}
                   onClick={onClose}
-                  className="block rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-blue-50 hover:text-primary"
+                  className="block rounded-lg px-3 py-2 text-sm text-title transition-colors hover:bg-blue-50 hover:text-primary"
                 >
                   {category.label}
                 </Link>
