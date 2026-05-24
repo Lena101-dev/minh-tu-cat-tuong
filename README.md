@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Minh Tú Cát Tường
 
-## Getting Started
+Website thương mại cho thuê thiết bị sự kiện - Next.js 15 + Tailwind CSS v4 + Public Sans.
 
-First, run the development server:
+## Yêu cầu
+
+- Node.js >= 18.18
+- npm (đi kèm Node)
+
+## Chạy local
 
 ```bash
+npm install
+cp .env.example .env
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Mở `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Cấu trúc trang
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Label (VI) | URL công khai (VI) | Code route (EN) |
+|------------|--------------------|-----------------|
+| Trang chủ | `/` | `app/page.tsx` (HomeLayoutA) |
+| Trang chủ 2 | `/trang-chu-2` | `app/home-2/page.tsx` (HomeLayoutB) |
+| Sản phẩm | `/san-pham` | `app/products/` |
+| Chi tiết danh mục | `/san-pham/[slug]` | `app/products/[slug]/` |
+| Giới thiệu | `/gioi-thieu` | `app/about/` |
+| Tin tức | `/tin-tuc` | `app/news/` |
+| Liên hệ | `/lien-he` | `app/contact/` |
 
-## Learn More
+URL tiếng Việt được rewrite về folder English trong [`next.config.ts`](next.config.ts).
 
-To learn more about Next.js, take a look at the following resources:
+## Design system
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Tokens nằm trong [`src/app/globals.css`](src/app/globals.css):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Token | Giá trị |
+|-------|---------|
+| `--background` | `#FAFAFA` |
+| `--surface` | `#FFFFFF` |
+| `--primary` | `#005ACE` |
+| `--gradient-brand` | `linear-gradient(135deg, #005ACE, #3D7FD4)` |
+| Blue scale | `--blue-50` → `--blue-900` |
 
-## Deploy on Vercel
+**Typography:** Public Sans (Google Fonts), Bold 700 / Medium 500 / Regular 400 / Light 300.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Grid (Figma 1440px):**
+| Breakpoint | Margin | Gutter | Cols |
+|------------|--------|--------|------|
+| Desktop ≥1280 | 64 | 32 | 12 |
+| Tablet 768-1023 | 32 | 24 | 8 |
+| Mobile <768 | 16 | 16 | 4 |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Menu - ẩn/hiện item
+
+Bật/tắt menu item trong [`src/lib/navigation.ts`](src/lib/navigation.ts) bằng cờ `visible`. Phase 2 sẽ thay bằng Payload CMS collection `menu-items`.
+
+## 2 trang chủ - cách xóa khi đã chọn
+
+`src/app/page.tsx` có hằng số `ACTIVE_LAYOUT = "a" | "b"`. Khi user chốt layout:
+
+1. Set `ACTIVE_LAYOUT` đúng layout chọn
+2. Xóa file Home layout không dùng (`HomeLayoutA.tsx` hoặc `HomeLayoutB.tsx`)
+3. Xóa folder `src/app/home-2/`
+4. Xóa rewrite `/trang-chu-2` trong `next.config.ts`
+5. Tắt `visible` của "Trang chủ 2" trong `navigation.ts`
+
+## Lệnh
+
+| Lệnh | Tác dụng |
+|------|---------|
+| `npm run dev` | Dev server với hot reload |
+| `npm run build` | Build production |
+| `npm run start` | Chạy build production |
+| `npm run lint` | ESLint |
+
+## Phase 2 - CMS
+
+Phase tiếp theo sẽ tích hợp **Payload CMS** để admin upload sản phẩm, ảnh, video. Schema dự kiến trong file [`DEPLOY.md`](DEPLOY.md).
