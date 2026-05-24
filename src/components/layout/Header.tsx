@@ -19,7 +19,7 @@ export function Header({
 }: HeaderProps) {
   return (
     <header className="bg-surface">
-      <div className="container-site flex h-20 items-center gap-6">
+      <div className="container-site grid h-20 grid-cols-[auto_1fr_auto] items-center gap-6">
         <Link href="/" className="flex shrink-0 items-center">
           <Image
             src={logoSrc}
@@ -36,7 +36,7 @@ export function Header({
           role="search"
           action="/san-pham"
           method="get"
-          className="hidden w-64 md:block lg:w-80"
+          className="mx-auto hidden w-64 justify-self-center md:block lg:w-80"
         >
           <label
             htmlFor="site-search"
@@ -68,7 +68,7 @@ export function Header({
           </label>
         </form>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-self-end gap-2">
           <CartButton />
 
           <button
